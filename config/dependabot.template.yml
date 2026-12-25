@@ -1,0 +1,24 @@
+# Offline Dependabot v2 reference template for BitNet-mlx.
+# Kept under config/ per LLC_GUARDS.md (zero automated files in dot-github).
+# Operator may apply manually on GitHub only if desired.
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "America/Indiana/Indianapolis"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "deps(bitnet-mlx)"
+      include: "scope"
+    labels:
+      - "dependencies"
+      - "math:winsor-p95-trit-i2s"
+    groups:
+      core-minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
