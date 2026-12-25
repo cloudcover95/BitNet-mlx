@@ -20,6 +20,11 @@ selftest:
 	OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 $(PYTHON) src/bitnet_mlx/t5f_viability_gate.py --selftest
 	PYTHONPATH=src $(PYTHON) src/bitnet_mlx/core/trit_pack_front.py --selftest
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.evaluation.bench_pipe --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.evaluation.engine_metrics --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.trit_pack_4b --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.templates.recipe_engine --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.inference.i2sd_loopback --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.inference.bitnetd_loopback --selftest
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.templates.swarm_recipe --selftest
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.swarm.coach_runner --selftest
 
