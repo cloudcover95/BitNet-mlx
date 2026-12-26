@@ -7,7 +7,6 @@ from pathlib import Path
 import mlx.nn as nn
 import mlx.core as mx
 from mlx_lm.utils import load, save_weights
-from huggingface_hub import snapshot_download
 from ..core.dynamic_bitlinear import DynamicBitLinear
 
 logger = logging.getLogger("TopologySurgeon")
@@ -44,17 +43,23 @@ class TopologySurgeon:
     @staticmethod
     def build_manifold(repo_id: str, output_dir: str) -> None:
         try:
-            logger.info(f"Ingesting FP16 topology from {repo_id}...")
-            model, tokenizer = load(repo_id)
+            local_src = Path(repo_id).expanduser().resolve()
+            if not local_src.is_dir():
+                raise PermissionError(
+                    f"Remote model_pull=False by JuniorCloud invariant; pass an existing local model directory: {repo_id}"
+                )
+            logger.info(f"Ingesting local FP16 topology from {local_src}...")
+            model, tokenizer = load(str(local_src))
             logger.info("Executing Topological Transmutation (1.58-bit Projection with Multi-Modal Bypass)...")
             quantized_model = TopologySurgeon.transmute(model)
             out_path = Path(output_dir)
             out_path.mkdir(parents=True, exist_ok=True)
             logger.info("Serializing 1.58-bit Safetensors...")
             save_weights(out_path, dict(quantized_model.parameters()))
-            local_dir = snapshot_download(repo_id, allow_patterns=["*.json", "tokenizer*", "preprocessor*"])
-            for file in glob.glob(f"{local_dir}/*"):
-                shutil.copy(file, out_path)
+            for pat in ("*.json", "tokenizer*", "preprocessor*"):
+                for file in glob.glob(str(local_src / pat)):
+                    if Path(file).is_file():
+                        shutil.copy(file, out_path)
             config_path = out_path / "config.json"
             if config_path.exists():
                 with open(config_path, "r+") as f:

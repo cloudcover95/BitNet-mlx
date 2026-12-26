@@ -74,7 +74,7 @@ class ObsidianVaultMCP:
         return json.dumps({"jsonrpc": "2.0", "id": payload.get("id"), "error": {"code": -32601, "message": "Method not found"}})
 
     async def run_stdio(self):
-        """Standard IO event loop for Cursor/Claude desktop app integration."""
+        """Standard IO event loop for Google Antigravity and MCP stdio client integration."""
         logger.info("Obsidian MCP Server listening on STDIO...")
         import sys
         loop = asyncio.get_running_loop()
