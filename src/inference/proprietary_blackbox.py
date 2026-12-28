@@ -78,8 +78,8 @@ class SovereignBitNetInference:
             reasoning = mlx_lm.generate(
                 self.model, self.tokenizer, prompt=prompt, max_tokens=64, verbose=False
             )
-        except Exception as e:
-            reasoning = f"Inference failure: {e}"
+        except Exception:
+            reasoning = "Inference failure: offline_or_runtime"
 
         return {
             "status": "SUCCESS",
