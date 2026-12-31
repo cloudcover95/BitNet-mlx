@@ -82,5 +82,19 @@ def selftest():
     return {"ok": True, "selftest": "PASS", **r1}
 
 
+def gaia_receipt_v126(body, prev_256="0" * 64, prev_trit256="0" * 82):
+    """Unified sha_tag126 + trit256 transition receipt (no wall-clock keys allowed)."""
+    from bitnet_mlx.core.sha_trit_tags import seal_transition_record
+
+    return {
+        "protocol": PROTOCOL,
+        "module": MODULE,
+        "rate": RATE,
+        "bind_host": BIND_HOST,
+        "flags": dict(FLAGS),
+        **seal_transition_record(prev_256, body, prev_trit256=prev_trit256),
+    }
+
+
 if __name__ == "__main__":
     print(json.dumps(selftest(), indent=2))

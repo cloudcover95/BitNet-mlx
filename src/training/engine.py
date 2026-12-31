@@ -1,14 +1,15 @@
 # path: src/training/engine.py
 import os
+import json
 import time
 import logging
 import mlx.core as mx
 import mlx.nn as nn
 import mlx.optimizers as optim
 from typing import Tuple, Dict, Any, Generator
-import pandas as pd
 from .adapters import inject_adapters
 from ..core.dynamic_bitlinear import DynamicBitLinear
+from bitnet_mlx.core.sha_trit_tags import GENESIS_256, seal_transition_record
 
 logger = logging.getLogger("SovereignTrainer")
 
@@ -81,6 +82,15 @@ class SovereignTrainer:
             history.append({"epoch": epoch+1, "loss": avg_loss, "latency_s": (t1-t0)})
 
         model.update(state[0])
-        pd.DataFrame(history).to_parquet(f"logs/training_{mode}.parquet", index=False)
-        logger.info("Edge Convergence Achieved. Logs serialized to .parquet")
-        return {"model": model, "history": history}
+        prev_256 = GENESIS_256
+        log_path = f"logs/training_{mode}.jsonl"
+        with open(log_path, "w", encoding="utf-8") as fh:
+            for item in history:
+                seal = seal_transition_record(
+                    prev_256,
+                    {"mode": mode, "epoch": int(item["epoch"]), "loss": float(item["loss"])},
+                )
+                prev_256 = seal["close_256"]
+                fh.write(json.dumps({"record": item, "seal": seal}, sort_keys=True) + "\n")
+        logger.info("Edge Convergence Achieved. Sealed JSONL logs written to %s", log_path)
+        return {"model": model, "history": history, "log_path": log_path}

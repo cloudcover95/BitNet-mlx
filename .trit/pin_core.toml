@@ -1,3 +1,12 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 JuniorCloud LLC (cloudcover95).
+# Protocol: goldend-osai-omega/1
+
+# Top-level keys read directly by JuniorHome/kernel/registry/pin_state.py
+i2s_map = "gaia_i2s"
+export_i2s_map = "ms_i2s"
+entrypoint = "bitnet_mlx.package_status"
+
 protocol = "goldend-osai-omega/1"
 module = "BitNet-mlx"
 runtime = "os"
@@ -5,11 +14,29 @@ image_profile = "lean"
 pin_status = "pin:live"
 bind_host = "127.0.0.1"
 rate = 0.05
-gate = "python3 scripts/osai_gate_prod.py"
-metric = "bench_pipe_ms_per_note"
+junior_svd = 0
+train = false
+parquet = false
+mint = false
+socket = false
+fetch = false
 ml_kem = false
 ue5_launch = false
 model_pull = false
 docker_default = false
 actions_required = false
-tags = ["proto:goldend-osai-omega-1", "math:winsor-p95-trit-i2s", "tier:t0-t1-t2", "net:loopback-127-0-0-1", "mesh:gaia-jsonl", "pq:hashlib-now-mlkem-false", "iface:linux618-cli-mcp", "git:additive-no-actions"]
+watts_measured = false
+pure_research_headless = true
+gate = "make gate"
+metric = "bench_pipe_ms_per_note"
+mcp_manifest = ".trit/mcp.toml"
+tags = [
+  "proto:goldend-osai-omega-1",
+  "math:winsor-p95-trit-i2s",
+  "tier:t0-t1-t2",
+  "net:loopback-127-0-0-1",
+  "mesh:gaia-jsonl",
+  "pq:hashlib-now-mlkem-false",
+  "iface:linux618-cli-mcp",
+  "git:additive-no-actions",
+]

@@ -1,4 +1,5 @@
-# BitNet-MLX Omni-Sovereign Roadmap
-- **Current:** Black-Box Hadamard Cascades, Zero-Collision Routing, 5-Discipline Training Engine.
-- **Short Term:** CoreML ANE native transpiler, Whisper-Audio topology mapping, JuniorSwarm ZeroMQ shard syncing.
-- **Long Term:** Unified Apple Silicon Swarm orchestrator, Complete multi-modal transmutation pipelines, ZK-Rollup ledger verification.
+# BitNet-MLX Sovereign Roadmap (`goldend-osai-omega/1`)
+
+- **Current:** Canonical Winsor-P95 `junior_absmean` / `gamma` quantization + Gaia `I2_S` (`0->0, +1->1, -1->2`) with labelled MS export, pre-quantized `PreQuantizedWeightBank` projection + out-of-tree C11/ARM64 NEON (`T2`) / NumPy (`T1`) / Python skip-zero (`T0`), single-home `rope_rotary` (`Q15` fixed-point schedule), `TritGatedKVCache` + `FreedmanDualParity` with `-320` gate and horizon abstention, `sha_tag126` (`close_256`, `alias16`, `arc_key_16`) + `trit256` candidate tagging in sealed JSONL ledgers, 4-member routing family (`JuniorGuard`, `JuniorBitNetDraft`, `JuniorBitNetFieldCore`, `JuniorBitNetFieldReason`), local `web3node` 7-strand MCE / TOP-3 / 5-viewport workbench, and read-only 10-tool `mcp_stdio` server.
+- **Short Term:** Converged `v00` JuniorGOOS deployment profile, extended real-corpus BitNet-mlx + MLX Metal micro-benchmarks on M4 Air (separate from fixture scaling), and 6-vote Flagstaff receipt integration with `JuniorHome` ledger pools (`127.0.0.1` loopback only, `JUNIOR_SVD=0`, zero Docker / zero ZeroMQ / zero Parquet).
+- **Long Term:** Trained 4B in-house ternary model (`train=false` until checkpoint training is explicitly opened), end-to-end JuniorHome operator console integration, and cryptanalysis-backed graduation criteria for `trit256`.

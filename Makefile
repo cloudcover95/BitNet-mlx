@@ -27,12 +27,25 @@ selftest:
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.inference.bitnetd_loopback --selftest
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.templates.swarm_recipe --selftest
 	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.swarm.coach_runner --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.prequant_inference --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.rope_rotary
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.sha_trit_tags
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.inference.trit_kv_cache
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.web3node_platform
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.mcp_stdio --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.connectivity_bridges --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.evaluation.mlx_metal_verify --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.core.trit256_c11 --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.evaluation.compute_envelope --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.package_status --selftest
+	PYTHONPATH=src $(PYTHON) -m bitnet_mlx.evaluation.trit256_adversarial --selftest
+	PYTHONPATH=src $(PYTHON) -m unittest tests/test_connectivity_tanimoto.py tests/test_gaia_vector_proof.py tests/test_trit256_c11.py tests/test_compute_envelope.py tests/test_v00_lean_package.py tests/test_trit256_adversarial.py tests/test_bitnet_web3node_modern.py -v
 
 mlx-pytest:
-	@if $(PYTHON) -c "import mlx.core, pytest" >/dev/null 2>&1; then \
-		PYTHONPATH=src $(PYTHON) -m pytest -q tests/test_core.py; \
+	@if PYTHONPATH=src $(PYTHON) -c "from bitnet_mlx.evaluation.mlx_metal_verify import probe_metal_device_ffi; assert probe_metal_device_ffi()['metal_ffi_device_present']; import mlx.core as mx; assert mx.metal.is_available()" >/dev/null 2>&1; then \
+		PYTHONPATH=src:. $(PYTHON) -m bitnet_mlx.evaluation.mlx_metal_verify --require-metal; \
 	else \
-		echo '{"mlx_pytest":"SKIPPED_NO_MLX_IN_ACTIVE_VENV","stdlib_t5f_gate":"ACTIVE"}'; \
+		echo '{"mlx_pytest":"SKIPPED_NO_MLX_OR_METAL_FFI_NULL","stdlib_t5f_gate":"ACTIVE"}'; \
 	fi
 
 gate: selftest mlx-pytest

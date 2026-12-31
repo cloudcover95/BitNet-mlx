@@ -1,28 +1,65 @@
 # path: BitNet-mlx/pyproject.toml
+# SPDX-License-Identifier: MIT
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "bitnet-mlx-blackbox"
-version = "1.2.0"
-description = "Air-Gapped Proprietary Math Kernel & 1.58-bit Inference"
-authors = [{name = "JuniorCloud LLC"}]
+name = "bitnet-mlx"
+version = "1.3.0"
+description = "Headless pure-research 1.58-bit ternary compute kernel, C11/NEON packers, and read-only MCP (goldend-osai-omega/1)"
+authors = [{name = "JuniorCloud LLC (cloudcover95)"}]
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "Apache-2.0"}
+license = {text = "MIT"}
+dependencies = []
 
-dependencies = [
-    "fastapi>=0.115.0",
-    "uvicorn>=0.30.0",
-    "pydantic>=2.0.0",
-    "mlx>=0.10.0",
-    "mlx-lm>=0.1.0"
-]
+[project.scripts]
+bitnet-mlx = "bitnet_mlx.package_status:main"
 
 [project.optional-dependencies]
+mlx = [
+    "mlx>=0.29.0",
+    "numpy>=1.24.0",
+]
 dev = [
     "pytest>=8.0.0",
     "ruff>=0.3.0",
-    "build>=1.1.1"
+    "build>=1.1.1",
+]
+
+[tool.bitnet_mlx]
+protocol = "goldend-osai-omega/1"
+rate = 0.05
+bind = "127.0.0.1"
+profile = "v00-lean-headless-research"
+registry_slot = 2
+registry_slots = 28
+pin_live = 22
+land_slot = 26
+sea_slot = 27
+goldend_slot = 28
+junior_svd = 0
+train = false
+parquet = false
+mint = false
+socket = false
+fetch = false
+model_pull = false
+ue5_launch = false
+ml_kem = false
+docker_default = false
+watts_measured = false
+pure_research_headless = true
+ui_surfaces = 0
+c_symbol = "junior_absmean"
+internal_wire = "gaia_i2s"
+export_wire = "ms_i2s"
+lean_modules = [
+    "src/bitnet_mlx/core/trit_pack_front.py",
+    "src/bitnet_mlx/core/prequant_inference.py",
+    "src/bitnet_mlx/core/rope_rotary.py",
+    "src/bitnet_mlx/core/sha_trit_tags.py",
+    "src/bitnet_mlx/inference/trit_kv_cache.py",
+    "src/bitnet_mlx/mcp_stdio.py",
 ]

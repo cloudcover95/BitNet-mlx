@@ -5,9 +5,10 @@ Quantization module exports
 
 from .manifold_quantizer import (
     ManifoldFoldingQuantizer,
-    fold_manifold,
-    fold_manifold_full,
     abs_mean_quantization,
     compute_ternary_tda,
+    fold_manifold,
+    fold_manifold_full,
     get_persistence_signature,
+    junior_absmean_gamma_quantization,
 )
