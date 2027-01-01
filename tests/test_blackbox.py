@@ -1,14 +1,16 @@
 # path: BitNet-mlx/tests/test_blackbox.py
 import mlx.core as mx
-import pytest
 
-from src.inference.proprietary_blackbox import ProprietaryMathKernel
+try:
+    from inference.proprietary_blackbox import ProprietaryMathKernel
+except ImportError:  # pragma: no cover
+    from src.inference.proprietary_blackbox import ProprietaryMathKernel
 
 
 def test_offline_manifold_computation():
     """
-    Validates SVD and KPZ mathematical integrity on the M4 Neural Engine.
-    Executes purely on silicon without requiring the LLM weights to be loaded.
+    Validates zero-SVD (`JUNIOR_SVD=0`) and KPZ mathematical integrity on M4.
+    Executes purely on silicon without requiring LLM weights to be loaded.
     """
     kernel = ProprietaryMathKernel()
 

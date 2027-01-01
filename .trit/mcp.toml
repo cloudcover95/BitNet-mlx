@@ -1,0 +1,63 @@
+# BitNet-mlx/.trit/mcp.toml
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 JuniorCloud LLC (cloudcover95).
+# Protocol: goldend-osai-omega/1 | MCP Spec: 2026-07-28
+
+[protocol]
+id = "goldend-osai-omega/1"
+mcp_spec = "2026-07-28"
+rate = 0.05
+bind_host = "127.0.0.1"
+train = false
+parquet = false
+mint = false
+socket = false
+fetch = false
+model_pull = false
+ue5_launch = false
+ml_kem = false
+docker_default = false
+svd_removed = true
+watts_measured = false
+pure_research_headless = true
+ui_surfaces = 0
+
+[kernel]
+backend = "trit"
+precision = "I2_S"
+c_symbol = "junior_absmean"
+svd_env_gate = "JUNIOR_SVD"
+fieldcore_n = 32
+fieldcore_cap = 64
+fieldcore_storage = "jsonl"
+
+[kernel.trit_packing]
+internal_wire = "gaia_i2s"
+export_wire = "ms_i2s"
+
+[mce]
+enabled = true
+strand_qualified_required = true
+bare_mce_refused = true
+
+[seals]
+authoritative_seal = "close_256"
+alias_display_only = "alias16"
+wall_clock_excluded = true
+trit256_candidate = true
+trit256_default = false
+
+[servers.bitnet_mlx_stdio]
+protocol = "goldend-osai-omega/1"
+mcp_spec = "2026-07-28"
+transport = "stdio"
+command = "python3"
+args = ["-m", "bitnet_mlx.mcp_stdio"]
+bind_host = "127.0.0.1"
+read_only = true
+write_tools = []
+allow_network = false
+ml_kem = false
+ue5_launch = false
+svd_removed = true
+model_pull = false
